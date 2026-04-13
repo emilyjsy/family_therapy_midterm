@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가족치료 중간고사 핵심정리</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d14;
+    --surface: #13131f;
+    --card: #1a1a2e;
+    --accent1: #e63946;
+    --accent2: #4cc9f0;
+    --accent3: #f7b731;
+    --accent4: #26de81;
+    --accent5: #a55eea;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --border: #2a2a44;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0d0d14 0%, #1a0a2e 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(230,57,70,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(76,201,240,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent1);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 0%, #4cc9f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .badge-row {
+    display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+    letter-spacing: 1px;
+  }
+  .badge-red { color: var(--accent1); border-color: var(--accent1); background: rgba(230,57,70,0.08); }
+  .badge-blue { color: var(--accent2); border-color: var(--accent2); background: rgba(76,201,240,0.08); }
+  .badge-yellow { color: var(--accent3); border-color: var(--accent3); background: rgba(247,183,49,0.08); }
+  .badge-green { color: var(--accent4); border-color: var(--accent4); background: rgba(38,222,129,0.08); }
+  .badge-purple { color: var(--accent5); border-color: var(--accent5); background: rgba(165,94,234,0.08); }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,20,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CARDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 700px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .container { padding: 16px; }
+    .hero { padding: 32px 16px; }
+    .hero h1 { font-size: 24px; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #3a3a60; }
+
+  .card-red { border-left: 3px solid var(--accent1); }
+  .card-blue { border-left: 3px solid var(--accent2); }
+  .card-yellow { border-left: 3px solid var(--accent3); }
+  .card-green { border-left: 3px solid var(--accent4); }
+  .card-purple { border-left: 3px solid var(--accent5); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    font-size: 16px;
+  }
+
+  .tag-red { color: var(--accent1); }
+  .tag-blue { color: var(--accent2); }
+  .tag-yellow { color: var(--accent3); }
+  .tag-green { color: var(--accent4); }
+  .tag-purple { color: var(--accent5); }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li {
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+    font-size: 13px;
+    color: #cccce0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: rgba(76,201,240,0.07);
+    border: 1px solid rgba(76,201,240,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .highlight.red { background: rgba(230,57,70,0.07); border-color: rgba(230,57,70,0.2); }
+  .highlight.yellow { background: rgba(247,183,49,0.07); border-color: rgba(247,183,49,0.2); }
+  .highlight.green { background: rgba(38,222,129,0.07); border-color: rgba(38,222,129,0.2); }
+  .highlight.purple { background: rgba(165,94,234,0.07); border-color: rgba(165,94,234,0.2); }
+
+  .highlight-label {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  /* STAR KEY TERM */
+  .key {
+    display: inline-block;
+    background: rgba(247,183,49,0.15);
+    color: var(--accent3);
+    border: 1px solid rgba(247,183,49,0.3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 16px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th {
+    background: rgba(255,255,255,0.05);
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    color: var(--accent2);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    color: #cccce0;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; margin-bottom: 16px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent1), var(--accent2), var(--accent4));
+  }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot {
+    position: absolute;
+    left: -24px; top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent2);
+    background: var(--bg);
+  }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent3);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .tl-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .tl-desc { font-size: 12.5px; color: var(--muted); }
+
+  /* PERSON CARD */
+  .person-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .person-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--accent2);
+  }
+  .person-role {
+    font-size: 11px;
+    color: var(--accent3);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* CONCEPT BOX */
+  .concept-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .concept-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .concept-box .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .concept-box .label { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .concept-box .desc { font-size: 11px; color: var(--muted); }
+
+  /* TECHNIQUE TAG */
+  .tech-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tech-tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.2s;
+  }
+
+  /* COMPARE TABLE */
+  .compare-header {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .compare-cell {
+    background: var(--card);
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .compare-cell.head {
+    background: rgba(76,201,240,0.1);
+    font-weight: 700;
+    color: var(--accent2);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .compare-cell.row-head {
+    background: rgba(255,255,255,0.03);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* QUIZ SECTION */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .quiz-q {
+    font-weight: 700;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+    color: var(--text);
+    padding-left: 20px;
+    position: relative;
+  }
+  .quiz-q::before {
+    content: 'Q.';
+    position: absolute;
+    left: 0;
+    color: var(--accent1);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .quiz-a {
+    font-size: 12.5px;
+    color: #aaaacc;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent4);
+    display: none;
+  }
+  .quiz-a.show { display: block; }
+  .toggle-btn {
+    margin-top: 8px;
+    padding: 4px 12px;
+    font-size: 11px;
+    border: 1px solid var(--accent4);
+    background: none;
+    color: var(--accent4);
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all 0.2s;
+  }
+  .toggle-btn:hover { background: rgba(38,222,129,0.1); }
+
+  /* SATIR TABLE */
+  .satir-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .satir-cell { background: var(--card); padding: 12px; font-size: 11.5px; }
+  .satir-cell.h { background: rgba(165,94,234,0.15); font-weight: 700; font-size: 11px; color: var(--accent5); }
+  @media (max-width: 600px) {
+    .satir-grid, .compare-header { grid-template-columns: 1fr 1fr; }
+  }
+
+  p { font-size: 13px; color: #bbbbd0; margin-bottom: 8px; }
+  strong { color: var(--text); }
+  .mb16 { margin-bottom: 16px; }
+  .mb8 { margin-bottom: 8px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">// 중간고사 핵심정리</div>
+  <h1>가족치료 완전정복</h1>
+  <p class="hero-sub">서론 · 1장 · 3장 · 4장 · 5장 · 6장 · 7장 | 객관식·단답·주관식·서술형 대비</p>
+  <div class="badge-row">
+    <span class="badge badge-red">객관식</span>
+    <span class="badge badge-blue">단답형</span>
+    <span class="badge badge-yellow">주관식</span>
+    <span class="badge badge-green">서술형</span>
+    <span class="badge badge-purple">핵심개념</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show(0)">📌 핵심개념</button>
+  <button class="nav-btn" onclick="show(1)">🕰 역사·발전</button>
+  <button class="nav-btn" onclick="show(2)">⚙️ 기본이론</button>
+  <button class="nav-btn" onclick="show(3)">🌳 보웬</button>
+  <button class="nav-btn" onclick="show(4)">🎯 전략적</button>
+  <button class="nav-btn" onclick="show(5)">🏗 구조적</button>
+  <button class="nav-btn" onclick="show(6)">💛 경험적</button>
+  <button class="nav-btn" onclick="show(7)">📝 예상문제</button>
+</nav>
+
+<div class="container">
+
+<!-- ===== 0. 핵심개념 ===== -->
+<div class="section active" id="s0">
+  <div class="section-title"><span class="dot" style="background:var(--accent1)"></span>가족치료 핵심개념 총정리</div>
+
+  <div class="highlight red">
+    <div class="highlight-label tag-red">★ 절대 외워야 할 것</div>
+    가족치료 = <strong>개인이 아닌 관계·상호작용</strong>에서 문제 원인을 찾는 접근법 | 단선적 → <strong>순환적 인과론</strong>으로의 전환
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-blue">
+      <div class="card-title"><span class="icon">🔄</span><span class="tag-blue">단선적 vs 순환적 사고</span></div>
+      <ul class="clean">
+        <li><strong>단선적</strong>: A가 B의 원인 (개인치료, 정신분석)</li>
+        <li><strong>순환적</strong>: 서로 영향을 주고받는 상호작용 (가족치료)</li>
+        <li>개인 심리치료사 → 단선적 인과론</li>
+        <li>가족치료사 → 순환적 인과론</li>
+      </ul>
+    </div>
+    <div class="card card-yellow">
+      <div class="card-title"><span class="icon">⚖️</span><span class="tag-yellow">내용 vs 과정</span></div>
+      <ul class="clean">
+        <li><strong>내용 (Content)</strong>: 무슨 말을 했는가</li>
+        <li><strong>과정 (Process) ★</strong>: 어떻게 이야기하는가</li>
+        <li>가족치료는 <strong>과정에 초점</strong></li>
+        <li>metamessage = 말투·표정·분위기</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card-red">
+      <div class="card-title"><span class="icon">🔒</span><span class="tag-red">가족 항상성 (Homeostasis)</span></div>
+      <ul class="clean">
+        <li>"좋은" 상태가 아닌 <strong>익숙한 상태</strong> 유지</li>
+        <li>변화를 반기지 않음</li>
+        <li>예측 가능한 equilibrium</li>
+        <li>깨뜨려야 치료 가능 ★</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title"><span class="icon">📡</span><span class="tag-blue">피드백 (Feedback)</span></div>
+      <ul class="clean">
+        <li><strong>부적 피드백</strong>: 기존 패턴 유지·안정</li>
+        <li><strong>정적 피드백</strong>: 문제 증폭·악순환</li>
+        <li>사이버네틱스 이론의 핵심</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <div class="card-title"><span class="icon">🎭</span><span class="tag-green">역할이론</span></div>
+      <ul class="clean">
+        <li>역할 → 기대 → 행동 → 패턴 → 항상성</li>
+        <li>추격자 vs 회피자 (상호보완)</li>
+        <li>역할이 고착화되면 변화 어려움</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight yellow">
+    <div class="highlight-label tag-yellow">핵심 인물 빠르게 정리</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>인물</th><th>소속/학파</th><th>핵심 기여</th><th>키워드</th></tr>
+        <tr><td>Gregory Bateson</td><td>Palo Alto</td><td>의사소통이론, 이중구속, 사이버네틱스</td><td>metamessage, Double Bind</td></tr>
+        <tr><td>Don Jackson</td><td>Palo Alto / MRI</td><td>가족 항상성</td><td>Homeostasis, Status quo</td></tr>
+        <tr><td>Jay Haley</td><td>전략적</td><td>전략적 가족치료, 지시 기법</td><td>역설, 억제, 위계</td></tr>
+        <tr><td>Virginia Satir</td><td>경험적</td><td>의사소통 유형, 가족 조각</td><td>비난형·회유형·초이성형·산만형</td></tr>
+        <tr><td>Murray Bowen</td><td>다세대</td><td>자아분화, 삼각관계</td><td>탈삼각화, 가계도</td></tr>
+        <tr><td>Salvador Minuchin</td><td>구조적</td><td>구조적 가족치료</td><td>하위체계, 경계선, 위계질서</td></tr>
+        <tr><td>Kurt Lewin</td><td>집단역동</td><td>장이론, Unfreezing</td><td>집단은 개인의 합 이상</td></tr>
+        <tr><td>John Bell</td><td>초기</td><td>가족 집단치료 처음 시작</td><td>최초</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="highlight purple">
+    <div class="highlight-label tag-purple">3대 치료 한눈에 비교</div>
+    <div class="compare-header">
+      <div class="compare-cell head">구분</div>
+      <div class="compare-cell head">전략적</div>
+      <div class="compare-cell head">구조적</div>
+      <div class="compare-cell head">경험적</div>
+    </div>
+    <div class="compare-header">
+      <div class="compare-cell row-head">창시자</div>
+      <div class="compare-cell">Haley, MRI, Milan</div>
+      <div class="compare-cell">Minuchin</div>
+      <div class="compare-cell">Whitaker, Satir</div>
+    </div>
+    <div class="compare-header">
+      <div class="compare-cell row-head">치료 목표</div>
+      <div class="compare-cell">문제 유지 패턴·규칙 바꾸기</div>
+      <div class="compare-cell">가족 구조 재조직</div>
+      <div class="compare-cell">정서적 억제 해소·성장</div>
+    </div>
+    <div class="compare-header">
+      <div class="compare-cell row-head">핵심 개입</div>
+      <div class="compare-cell">지시하기 (역설·억제·재구성)</div>
+      <div class="compare-cell">합류·재연·경계선 세우기</div>
+      <div class="compare-cell">가족조각·역할놀이·빈의자</div>
+    </div>
+    <div class="compare-header">
+      <div class="compare-cell row-head">강조점</div>
+      <div class="compare-cell">규칙, 위계, 정적 피드백</div>
+      <div class="compare-cell">하위체계, 경계, 위계질서</div>
+      <div class="compare-cell">감정, 진정성, 현재-여기</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 1. 역사·발전 ===== -->
+<div class="section" id="s1">
+  <div class="section-title"><span class="dot" style="background:var(--accent2)"></span>가족치료의 역사와 발전</div>
+
+  <div class="highlight">
+    <div class="highlight-label tag-blue">핵심 흐름</div>
+    1950년대 이전 개인치료 중심 → 조현병 연구 계기로 <strong>가족 상호작용</strong> 주목 → 가족치료 탄생
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1930~1950년대 이전 | 발아기</div>
+      <div class="tl-title">개인 중심 시대</div>
+      <div class="tl-desc">가족을 치료에 개입시켜야 한다는 인식 거의 없음. 부부관계 연구소(1930s)가 먼저 생겨 부부상담 시작. 세계대전·대공황으로 가족문제 사회화.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1950년대 | 형성기</div>
+      <div class="tl-title">가족치료 탄생</div>
+      <div class="tl-desc">조현병 환자 가족 연구에서 출발. Palo Alto 그룹(Bateson·Haley·Jackson·Satir). "개인의 증상 = 가족 상호작용의 결과". John Bell 가족 집단치료 시작.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1960년대 | 확대기</div>
+      <div class="tl-title">관심 고조 & 확장</div>
+      <div class="tl-desc">Minuchin 구조적 가족치료 시작. 빈곤가족·소수민족 대상 확대. 영국·독일·이탈리아에 연구소 설립.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1970년대 | 정립·혁신기</div>
+      <div class="tl-title">체계이론 전성기</div>
+      <div class="tl-desc">구조적·전략적·다세대 치료 정립. <strong>MRI 단기 전략적 가족치료</strong> 발달 (10회기, Problem is the attempted solution).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1980년대 | 전문화기</div>
+      <div class="tl-title">해결중심치료 등장</div>
+      <div class="tl-desc"><strong>해결중심치료</strong>(De Shazer·Insoo Kim-Berg): 문제가 아닌 강점과 해결에 초점. 의미있는 변화는 해결에 집중할 때 일어난다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1990년대 | 통합기</div>
+      <div class="tl-title">사회구성주의·내러티브</div>
+      <div class="tl-desc">치료자 중심 → 가족 자율 강조. <strong>Narrative Therapy</strong>(Michael White): 외재화, 새로운 이야기 만들기. 건강한 가족 = 사회적 구성 개념.</div>
+    </div>
+  </div>
+
+  <div class="card card-yellow mb16">
+    <div class="card-title"><span class="tag-yellow">한국 가족치료 발달사</span></div>
+    <ul class="clean">
+      <li>1970년대 초반: 가족치료 개념 도입, 사티어 소개</li>
+      <li>1979년: 이화여대 대학원 최초 가족치료 과목 개설</li>
+      <li>1983년: 가족치료기법 본격 활용</li>
+      <li>1988년: <strong>한국가족치료학회</strong> 결성</li>
+      <li>과제: 한국 문화적 특성 반영한 한국형 모델 개발 필요</li>
+    </ul>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title"><span class="tag-red">조현병 연구 → 가족치료 주요 개념들</span></div>
+    <div class="grid-2">
+      <ul class="clean">
+        <li><strong>Double Bind (이중구속)</strong>: 서로 모순되는 메시지 동시 수신 (인과성 X, 상관관계 O)</li>
+        <li><strong>Theodore Lidz</strong>: 병리적 부부 역동</li>
+        <li><strong>가성상호성</strong>: 겉으로 친밀해 보이나 깊은 이야기 없음, 갈등 억지로 숨김</li>
+      </ul>
+      <ul class="clean">
+        <li><strong>가성적대감</strong>: 늘 싸우는 것처럼 보이나 진짜 감정은 숨김</li>
+        <li><strong>Mystification</strong>: 아이 감정을 무효화 → 가짜 자기 형성</li>
+        <li><strong>Schizophrenogenic mother</strong>(Fromm-Reichmann): 조현병적 엄마 개념(초기, 비판받음)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. 기본이론 ===== -->
+<div class="section" id="s2">
+  <div class="section-title"><span class="dot" style="background:var(--accent3)"></span>기본 이론 (사이버네틱스·체계이론·사회구성주의)</div>
+
+  <div class="grid-2">
+    <div class="card card-blue">
+      <div class="card-title"><span class="icon">🤖</span><span class="tag-blue">사이버네틱스 이론</span></div>
+      <ul class="clean">
+        <li>MIT 수학자 <strong>노버트 위너</strong>가 제안 (2차 세계대전)</li>
+        <li>1942년 Bateson이 가족치료에 적용</li>
+        <li><strong>system</strong>: 상호작용하는 구성요소 집합</li>
+        <li><strong>information</strong>: 시스템 상태를 알려주는 신호</li>
+        <li><strong>feedback</strong>: 정보에 반응해 스스로 조절</li>
+        <li>가족이 어떻게 움직이는지 설명하는 최초 이론</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <div class="card-title"><span class="icon">🌱</span><span class="tag-green">일반체계이론</span></div>
+      <ul class="clean">
+        <li><strong>베르탈란피</strong>(1940s, 오스트리아 생물학자)</li>
+        <li>사이버네틱스에 기반</li>
+        <li>항상성만 강조하면 가족을 기계로 축소하는 문제</li>
+        <li><strong>Morphogenesis(형태발생)</strong>: 변화·적응</li>
+        <li><strong>Morphostasis(항상성)</strong>: 안정 유지</li>
+        <li>건강한 가족 = 두 가지 균형</li>
+        <li>치료 목표 = 새로운 상호작용 패턴 만들기</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight yellow">
+    <div class="highlight-label tag-yellow">피드백 핵심 정리</div>
+    <div class="grid-2">
+      <div>
+        <strong>부적 피드백 (Negative Feedback)</strong><br>
+        → 기존 상호작용 패턴 <strong>유지</strong><br>
+        → 시스템 안정 + 변화에 저항<br>
+        → 가족 항상성 유지<br>
+        예: 대화를 피하는 남편 → 부적 피드백
+      </div>
+      <div>
+        <strong>정적 피드백 (Positive Feedback)</strong><br>
+        → 변화·문제 <strong>증폭</strong><br>
+        → 악순환 형성<br>
+        예: 부모 잔소리 증가 → 자녀 반항 증가<br>
+        전략적 치료에서 매우 중요 ★
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight purple">
+    <div class="highlight-label tag-purple">항상성 유지 3가지 이유 (가족체계이론)</div>
+    <div class="concept-row">
+      <div class="concept-box">
+        <div class="num tag-red">01</div>
+        <div class="label">예측가능성</div>
+        <div class="desc">예측 가능한 안정성 제공</div>
+      </div>
+      <div class="concept-box">
+        <div class="num tag-blue">02</div>
+        <div class="label">갈등 조절</div>
+        <div class="desc">더 큰 문제로 확대 방지</div>
+      </div>
+      <div class="concept-box">
+        <div class="num tag-yellow">03</div>
+        <div class="label">체계적 보상</div>
+        <div class="desc">알코올 중독 배우자를 케어하며 도덕적 우월감 획득</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="card-title"><span class="tag-purple">집단치료의 영향 → 가족치료로</span></div>
+    <ul class="clean">
+      <li><strong>소집단역동(small group dynamics)</strong>: 5-6명이 함께 치료. 가족체계이론의 foundation(보웬)</li>
+      <li><strong>Kurt Lewin (1951)</strong>: 집단은 심리적으로 통합된 전체 → 단순히 개인들의 합 이상</li>
+      <li><strong>Unfreezing(고정해제)</strong>: 외부 충격으로 신념이 해제된 후에야 변화 가능 → 가족 항상성 깨뜨리기의 기원</li>
+      <li>치료의 초점: 내용(X) → <strong>과정(O)</strong> (어떻게 이야기하는가)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 3. 보웬 ===== -->
+<div class="section" id="s3">
+  <div class="section-title"><span class="dot" style="background:var(--accent4)"></span>보웬의 가족체계치료 (다세대 모델)</div>
+
+  <div class="highlight green">
+    <div class="highlight-label tag-green">보웬 기본 원리</div>
+    현재의 가족 문제가 <strong>원가족의 미해결된 문제를 반영</strong>한다 → 다세대 분석으로 현재 파악 | 행동보다 <strong>이해</strong>가 치료 수단
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-green">
+      <div class="card-title"><span class="icon">🌿</span><span class="tag-green">자아분화 (Differentiation of Self) ★★★</span></div>
+      <p style="font-size:12px;color:var(--muted);">관계 속에서 정서적 연결과 자율성을 동시에 유지하는 능력</p>
+      <ul class="clean">
+        <li><strong>분화 잘 된 사람</strong>: 충동 자제력·객관적 판단·신념 흔들리지 않음·자율성</li>
+        <li><strong>분화 안 된 사람</strong>: 타인과 융합 경향 or 극단적 회피·감정적·비일관성</li>
+        <li>스스로 독립적이라 생각하며 가족과 <strong>마음으로 단절</strong>하는 사람도 미분화!</li>
+        <li>연합성(밀착 욕구) + 개별성(자율성)의 균형</li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <div class="card-title"><span class="icon">🔺</span><span class="tag-red">삼각관계 (Emotional Triangles) ★★</span></div>
+      <ul class="clean">
+        <li>불안(anxiety)이 삼각관계 형성의 핵심 동력</li>
+        <li>부부관계에 제3자(자녀·시어머니 등) 개입</li>
+        <li>일시적 삼각관계 vs 고착화된 삼각관계</li>
+        <li><strong>삼각관계는 갈등을 해결하지 않고 고정시킴</strong></li>
+        <li>안 친해도 융합 가능! 단절도 융합임!</li>
+        <li>치료 목표: <strong>탈삼각화</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-blue mb16">
+    <div class="card-title"><span class="tag-blue">다세대 정서과정 & 가족투사과정</span></div>
+    <div class="grid-2">
+      <ul class="clean">
+        <li><strong>다세대 정서과정</strong>: 정서적 연결 정도는 대를 이어 전수됨</li>
+        <li>무의식적으로 비슷한 분화 수준을 가진 사람과 결혼</li>
+        <li>원가족 패턴이 익숙하고 편안해서</li>
+      </ul>
+      <ul class="clean">
+        <li><strong>가족투사과정</strong>: 자신의 불안을 다른 가족에게 투사</li>
+        <li>분화가 낮은 부모 → 자녀에게 불안 전달 → 자녀도 낮은 분화</li>
+        <li>미분화가 세대에 걸쳐 반복 = <strong>다세대 전수과정</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-label tag-blue">보웬의 치료 기법</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>기법</th><th>내용</th></tr>
+        <tr><td><strong>가계도</strong></td><td>최소 3세대에 걸친 관계 패턴 추적. 진단 도구. 네모=남자·동그라미=여자</td></tr>
+        <tr><td><strong>과정 질문</strong></td><td>내가 그때 어떻게 반응했는지, 어떤 느낌이었는지 탐색. 자기 책임으로 전환</td></tr>
+        <tr><td><strong>관계실험</strong></td><td>충동에 따라 자동 반응하지 않을 때 어떤 일이 벌어지는지 경험</td></tr>
+        <tr><td><strong>나-입장 (I-position)</strong></td><td>"나는 ~라고 생각한다" 차분하게 자신 입장 표현. 치료사가 모델링</td></tr>
+        <tr><td><strong>교육과 코칭</strong></td><td>치료자 = 교사·모델·조언자 역할. 설명·이해·깨달음</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="card-title"><span class="tag-yellow">출생 순위 (Sibling Position)</span></div>
+    <div class="grid-3">
+      <ul class="clean">
+        <li><strong>첫째</strong>: 리더 역할 경향</li>
+      </ul>
+      <ul class="clean">
+        <li><strong>중간</strong>: 유연·조정적 경향</li>
+      </ul>
+      <ul class="clean">
+        <li><strong>막내</strong>: 의존적·사회성 좋음·보호받는 것에 익숙</li>
+      </ul>
+    </div>
+    <p style="font-size:12px;margin-top:8px;">⚠️ 출생 순위 자체보다 <strong>어떤 역할을 했는가</strong>가 더 중요!</p>
+  </div>
+</div>
+
+<!-- ===== 4. 전략적 ===== -->
+<div class="section" id="s4">
+  <div class="section-title"><span class="dot" style="background:var(--accent1)"></span>전략적 가족치료</div>
+
+  <div class="highlight red">
+    <div class="highlight-label tag-red">전략적 치료 3대 학파</div>
+    <div class="grid-3">
+      <div>
+        <strong class="tag-red">MRI Group</strong> (1970s)<br>
+        <small class="tag-blue" style="font-size:11px;">Jackson·Haley·Weakland·Watzlawick</small><br>
+        문제 유지 feedback loop 확인<br>
+        <span class="key">시도된 해결책이 문제</span>
+      </div>
+      <div>
+        <strong class="tag-yellow">Washington School</strong><br>
+        <small class="tag-blue" style="font-size:11px;">Haley + Madanes</small><br>
+        구조적 원칙 + 전략적 치료<br>
+        <span class="key">위계 + 보상 관계 분석</span>
+      </div>
+      <div>
+        <strong class="tag-green">Milan Group</strong><br>
+        <small class="tag-blue" style="font-size:11px;">Palazzoi·Boscolo·Prata·Cecchin</small><br>
+        가족게임에 초점<br>
+        <span class="key">순환질문 + 다세대 관점</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-red mb16">
+    <div class="card-title"><span class="tag-red">전략적 치료 핵심 이론</span></div>
+    <ul class="clean">
+      <li><strong>1차 수준의 변화</strong>: 행동 변화</li>
+      <li><strong>2차 수준의 변화 ★</strong>: 규칙 변화 (여기까지 일어나야 함)</li>
+      <li>가족 안에서 <strong>무언의 규칙</strong>이 모든 행동을 지배함</li>
+      <li><strong>정적 피드백</strong>이 중요: 악순환이 되면서 문제가 더 커짐</li>
+      <li><strong>Problem is the attempted solution</strong>: 문제 해결 시도가 오히려 문제를 유지시킴</li>
+    </ul>
+  </div>
+
+  <div class="highlight yellow">
+    <div class="highlight-label tag-yellow">기능적 가족 기준 비교 (자주 출제!)</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>구분</th><th>MRI</th><th>Haley·Madanes</th><th>Milan Group</th></tr>
+        <tr>
+          <td><strong>건강한 가족 기준</strong></td>
+          <td>기준 없음 (호소 문제 제거만)</td>
+          <td>부모의 권위 + 명확한 경계</td>
+          <td>스스로 변화 가능한 상태</td>
+        </tr>
+        <tr>
+          <td><strong>치료 목표</strong></td>
+          <td>호소하는 증상 제거</td>
+          <td>제대로 된 위계질서 확립</td>
+          <td>가족게임 인식하고 스스로 재조직</td>
+        </tr>
+        <tr>
+          <td><strong>특징</strong></td>
+          <td>과거 X, 현재만, 단기</td>
+          <td>구조 + 전략 결합</td>
+          <td>다세대 관점, 순환질문</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin-top:8px;"><span class="dot" style="background:var(--accent1)"></span><span class="tag-red">개입 기술 5가지 ★★★ (서술형 필수)</span></div>
+
+  <div class="card card-red mb16">
+    <div class="card-title"><span class="icon">📋</span><span class="tag-red">1. 직접적 지시 기법</span></div>
+    <ul class="clean">
+      <li>직접적으로 새로운 행동을 지시</li>
+      <li>단순 충고가 아님 → <strong>가족 역동에 변화를 유도하는 도구</strong></li>
+      <li>예: "말을 시작하기 전 10초 동안 침묵하세요"</li>
+      <li>명확·구체적·실현 가능해야 함 (내담자 동의 필요)</li>
+      <li>저항 → 저항 원인 탐색 → <strong>진단적 수단으로 활용</strong></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue mb16">
+    <div class="card-title"><span class="icon">🌀</span><span class="tag-blue">2. 역설 기법</span></div>
+    <ul class="clean">
+      <li>문제행동을 의도적으로 <strong>지지·권장</strong>하는 방식으로 개입</li>
+      <li>예: "매일 저녁 7시~8시까지 무조건 싸워라"</li>
+      <li>문제행동의 부조리함을 인식하고 변화 결심하게 함</li>
+      <li>내담자가 <strong>스스로 통제권</strong>을 가지고 있다고 느끼게 함</li>
+      <li><strong>고행과제(ordeal)</strong>: 문제보다 더 힘든 과제 제시 → 문제 포기 유도</li>
+      <li>⚠️ 내담자 자율성·책임성 회복 방식으로만 윤리적 사용</li>
+    </ul>
+  </div>
+
+  <div class="card card-green mb16">
+    <div class="card-title"><span class="icon">🛑</span><span class="tag-green">3. 억제 기법</span></div>
+    <ul class="clean">
+      <li>가족이 자발적으로 변화 방향으로 움직이게 함</li>
+      <li><strong>저항을 역으로 활용</strong>하는 전략</li>
+      <li>치료자가 변화를 막는 위치를 취함 → 가족은 오히려 변화 원한다고 주장</li>
+      <li>예: "학교 굳이 가야 되냐?" → 아이가 스스로 가겠다고 함</li>
+    </ul>
+  </div>
+
+  <div class="card card-yellow mb16">
+    <div class="card-title"><span class="icon">🎨</span><span class="tag-yellow">4. 은유 (Metaphor)</span></div>
+    <ul class="clean">
+      <li><strong>측면 1</strong>: 문제를 비유·이야기·이미지로 전달 → 남 얘기처럼 들었는데 자기 얘기</li>
+      <li><strong>측면 2</strong>: 증상을 가족 체계의 다른 문제를 드러내는 메시지로 읽음</li>
+      <li>예: 딸의 패닉 증상 = 부부 간 거리감의 은유</li>
+      <li>정답처럼 제시하지 말고 <strong>가설로 부드럽게</strong> 제시</li>
+    </ul>
+  </div>
+
+  <div class="card card-purple mb16">
+    <div class="card-title"><span class="icon">🎭</span><span class="tag-purple">5. 재구성 (Reframing) = 긍정적 의미부여</span></div>
+    <ul class="clean">
+      <li>동일한 행동을 <strong>다른 관점</strong>에서 보도록 돕는 개입</li>
+      <li>예: "딸의 패닉 → 엄마를 돕기 위한 행동"</li>
+      <li>행동을 바꾸기 전에 그 문제 행동이 <strong>다른 의미</strong>로 받아들여지게 됨 → 변화 가능성 증가</li>
+      <li><strong>긍정적 의미부여(positive connotation)</strong> = 재구성과 같은 개념</li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-label tag-blue">순환질문 vs 과정질문 (자주 출제!)</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>구분</th><th>순환질문</th><th>과정질문</th></tr>
+        <tr><td><strong>학파</strong></td><td>Milan Group (전략적)</td><td>Bowen (다세대)</td></tr>
+        <tr><td><strong>목적</strong></td><td>가족 내 상호작용 패턴 파악·노출, 큰 그림 파악</td><td>내담자 불안 완화·자기분화 촉진, 패턴 순서 파악</td></tr>
+        <tr><td><strong>방식</strong></td><td>제3자에게 물어보기 "A가 화낼 때 B는 뭐하니?"</td><td>본인에게 "그 상황에서 당신은 어떻게 느꼈나요?"</td></tr>
+        <tr><td><strong>효과</strong></td><td>우리 가족이 이렇게 얽혀 있네? (관계 인식)</td><td>내가 감정적으로 반응하고 있구나 (이성적 자각)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="card-title"><span class="icon">🎪</span><span class="tag-purple">가장 기법 (아동 상담)</span></div>
+    <ul class="clean">
+      <li>아동에게 문제행동을 <strong>연기(pretend)</strong>로 하도록 요청</li>
+      <li>증상을 역할극·놀이 형태로 재구성</li>
+      <li>예: 아이가 오줌 싸는 행동 → 놀이로 전환, 스티커로 칭찬 → 재미없어서 안 하게 됨</li>
+      <li>효과: 증상 거리두기 + 자기조절감 증가 + 가족 상호작용 패턴 변화</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 5. 구조적 ===== -->
+<div class="section" id="s5">
+  <div class="section-title"><span class="dot" style="background:var(--accent2)"></span>구조적 가족치료 (Minuchin)</div>
+
+  <div class="highlight">
+    <div class="highlight-label tag-blue">핵심 비유</div>
+    가족 구조 = 집 | 하위체계 = 각각의 방 | 경계선 = 방 문 → <strong>세 가지는 항상 같이 봐야 함!</strong>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card-blue">
+      <div class="card-title"><span class="icon">🏠</span><span class="tag-blue">1. 가족 구조</span></div>
+      <ul class="clean">
+        <li>구성원 상호교류 방식에 대한 요구가 구조 형성</li>
+        <li>반복·체계적 패턴으로 나타남</li>
+        <li>관계의 규칙 ★을 탐색 → 행동양식 파악</li>
+        <li>보편적 규칙 + 특정 가족의 기대·역할</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <div class="card-title"><span class="icon">🏘</span><span class="tag-green">2. 하위체계</span></div>
+      <ul class="clean">
+        <li>성별·세대·기능에 따라 형성</li>
+        <li><strong>부부 하위체계</strong>: 협상·조정이 핵심, 명료한 경계선 필요</li>
+        <li><strong>부모자녀 하위체계</strong>: 위계질서 확립이 주요 과업</li>
+        <li>각 개인은 다양한 하위체계에 동시 소속</li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <div class="card-title"><span class="icon">🚧</span><span class="tag-red">3. 경계선 ★★</span></div>
+      <ul class="clean">
+        <li><strong>경직된 경계선</strong>: 거리감↑, 친밀감·소속감 결여 (유리/Disengaged)</li>
+        <li><strong>산만한 경계선</strong>: 소속감↑, 자율성↓, 의존 (밀착/Enmeshed)</li>
+        <li><strong>명확한 경계선 ★</strong>: 친밀감 + 독립성 + 자율성 동시 존재</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl-wrap mb16">
+    <table>
+      <tr><th>기호</th><th>명칭</th><th>의미</th></tr>
+      <tr><td>───</td><td>Rigid Boundary</td><td>경직된 경계: 남남처럼 대화 안 통함 (방임/유리)</td></tr>
+      <tr><td>- - -</td><td>Clear Boundary</td><td>명확한 경계: 적당히 친하고 사생활 존중 (가장 건강)</td></tr>
+      <tr><td>· · ·</td><td>Diffuse Boundary</td><td>모호한 경계: 사생활 없고 너무 엉킴 (밀착/융합)</td></tr>
+      <tr><td>{ }</td><td>Coalition</td><td>동맹: 특정인 공격하려고 둘이 편 먹음</td></tr>
+      <tr><td>-||-</td><td>Conflict</td><td>갈등: 서로 대립하고 싸우는 관계</td></tr>
+      <tr><td>→</td><td>Detouring</td><td>우회: 문제를 직접 안 풀고 딴 데로 돌림 (주로 아이에게)</td></tr>
+      <tr><td>═</td><td>Overinvolvement</td><td>과잉 개입: 지나치게 간섭하는 끈적한 관계</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-yellow mb16">
+    <div class="card-title"><span class="tag-yellow">4. 위계질서</span></div>
+    <div class="grid-3">
+      <ul class="clean">
+        <li><strong>건강한 위계</strong>: 부모가 중심, 자녀 의견 수용됨</li>
+      </ul>
+      <ul class="clean">
+        <li><strong>경직된 위계</strong>: 수직 통제-복종, 자녀 의사 무시</li>
+      </ul>
+      <ul class="clean">
+        <li><strong>밀착된 위계</strong>: 부모 권위 없음, 자녀가 부모 역할 (한부모 가족 사례)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight purple">
+    <div class="highlight-label tag-purple">정상적 가족 발달 핵심</div>
+    건강한 가족 = 문제 없는 가족 X → <strong>기능적인 가족 구조</strong>에 의해 정의. 문제 있다고 비정상이 아님! 유연성 = 건강성
+  </div>
+
+  <div class="highlight red">
+    <div class="highlight-label tag-red">문제가 생기는 패턴 (자주 출제)</div>
+    <strong>희생양 만들기</strong>: 부부 갈등 → 아이에게 집중 (Detouring)<br>
+    <strong>세대 간 동맹</strong>: 엄마+자녀가 한 팀이 되어 아빠를 소외시킴 (Cross-Generational Coalition)
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin-top:8px;"><span class="dot" style="background:var(--accent2)"></span><span class="tag-blue">구조적 치료 기법 ★★★</span></div>
+
+  <div class="card card-blue mb16">
+    <div class="card-title"><span class="icon">🤝</span><span class="tag-blue">1. 합류 (Joining) & 적응하기</span></div>
+    <ul class="clean">
+      <li>가족이 상담사를 이해·신뢰하게 하는 초반 작업</li>
+      <li>각 구성원과 <strong>라포(신뢰 관계)</strong> 형성</li>
+      <li>저항적·권력 있는 구성원과 먼저 연합</li>
+      <li><strong>기법이나 기술이 아니라 태도!</strong></li>
+      <li><strong>적응하기</strong>: 가족의 상호교류 법칙을 존중하고 따르는 것</li>
+    </ul>
+  </div>
+
+  <div class="card card-green mb16">
+    <div class="card-title"><span class="icon">🎬</span><span class="tag-green">2. 재연 (Enactment)</span></div>
+    <ul class="clean">
+      <li>평가 도구인 동시에 치료 수단</li>
+      <li>상담 중 가족 구성원들이 <strong>서로 직접 상호작용</strong>하도록 요청</li>
+      <li>보고된 문제만이 아닌 <strong>눈앞에서 벌어지는 실제 패턴 관찰</strong></li>
+      <li>말만 듣고 판단하지 말고 직접 보고 판단해라!</li>
+      <li>개입: 더 건강한 역동을 위해 상호작용 중단·안내·방향 재설정</li>
+    </ul>
+  </div>
+
+  <div class="card card-red mb16">
+    <div class="card-title"><span class="icon">🚧</span><span class="tag-red">3. 경계선 세우기 (Boundary Making)</span></div>
+    <ul class="clean">
+      <li>모녀 밀착·아빠 소외 → 딸에게 "여기는 네가 낄 자리가 아님" 알림</li>
+      <li>부부하고만 상담 세션, 둘만의 여행 제안</li>
+      <li>라포가 잘 형성된 후에야 가능</li>
+    </ul>
+  </div>
+
+  <div class="card card-yellow mb16">
+    <div class="card-title"><span class="icon">⚖️</span><span class="tag-yellow">4. 균형 깨기 (Unbalancing)</span></div>
+    <ul class="clean">
+      <li>의도적으로 특정 구성원 편을 들거나 권위 부여</li>
+      <li>역기능적 서열·권력구조를 흔드는 기법</li>
+      <li>예: 여성주의적 집안에서 "이번엔 아빠가 결정해보는 게 어떨까요?"</li>
+      <li><strong>탄탄한 합류가 전제</strong>되어야 함</li>
+      <li>역할 재조정을 위한 것, 영구적으로 편들기 아님!</li>
+    </ul>
+  </div>
+
+  <div class="card card-purple mb16">
+    <div class="card-title"><span class="icon">🔥</span><span class="tag-purple">5. 강화 (Intensity) - 긴장 고조시키기</span></div>
+    <ul class="clean">
+      <li>역기능적 패턴을 깨뜨리기 위해 심리적 압박·자극의 강도를 높이는 기법</li>
+      <li>목적: 회피해온 갈등을 직면하게 해 변화 동기 유발</li>
+      <li><strong>상호작용의 반복</strong>: 결론 날 때까지 대화 멈추지 못하게 함</li>
+      <li><strong>시간의 연장</strong>: 특정 주제에 훨씬 긴 시간 집중 토론</li>
+      <li><strong>언어적 질책 및 직면</strong>: 단호한 어조로 모순된 행동 직접 지적</li>
+      <li>⚠️ 강력한 합류(Joining)가 전제되어야 함!</li>
+    </ul>
+  </div>
+
+  <div class="highlight green">
+    <div class="highlight-label tag-green">구조적 가족 평가 4단계</div>
+    <strong>1단계</strong>: 환자(IP)와 호소문제 분리 (강점·칭찬 강조) →
+    <strong>2단계</strong>: 문제 유지 상호교류 드러내기 (실연 기법) →
+    <strong>3단계</strong>: 현재 문제에 영향 주는 과거(원가족) 탐색 →
+    <strong>4단계</strong>: 문제 재정의·대안적 관계 방식 모색
+  </div>
+</div>
+
+<!-- ===== 6. 경험적 ===== -->
+<div class="section" id="s6">
+  <div class="section-title"><span class="dot" style="background:var(--accent5)"></span>경험적 가족치료</div>
+
+  <div class="highlight purple">
+    <div class="highlight-label tag-purple">경험적 치료 핵심 철학</div>
+    인본주의 기반 | 인간은 존엄하고 성장 가능성을 지닌 존재 | <strong>"현재 여기(Here & Now)"</strong>에 초점 | <strong>감정 경험</strong>이 가장 중요 | <strong>정서적 억제</strong>가 가족 문제의 원인
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-purple">
+      <div class="card-title"><span class="icon">👨‍⚕️</span><span class="tag-purple">Carl Whitaker</span></div>
+      <ul class="clean">
+        <li>산부인과 + 정신과 의사</li>
+        <li>가족문제 직면을 통해 감정 표현 끌어냄</li>
+        <li>이단아로 알려졌으나 많은 존경 받음</li>
+        <li>가족 대상 치료 시행 선구자</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title"><span class="icon">👩‍⚕️</span><span class="tag-blue">Virginia Satir</span></div>
+      <ul class="clean">
+        <li>1959-1966 MRI 그룹과 협력</li>
+        <li>매우 육성적·공감적·진실함</li>
+        <li>가족 조각기법 사용</li>
+        <li>좋은 의사소통 = <strong>솔직할 때</strong></li>
+        <li>1988년 암으로 별세</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight yellow">
+    <div class="highlight-label tag-yellow">사티어의 4가지 의사소통 유형 ★★★ (서술형 단골)</div>
+    <div class="satir-grid">
+      <div class="satir-cell h">유형</div>
+      <div class="satir-cell h">외적 행동</div>
+      <div class="satir-cell h">내면의 진실</div>
+      <div class="satir-cell h">무시하는 요소</div>
+      <div class="satir-cell"><strong class="tag-red">비난형</strong></div>
+      <div class="satir-cell">타인 잘못 지적, 독재적, 공격적</div>
+      <div class="satir-cell">나는 외롭고 실패자 같아</div>
+      <div class="satir-cell">타인, 자신</div>
+      <div class="satir-cell"><strong class="tag-blue">회유형</strong></div>
+      <div class="satir-cell">무조건 동의, 사과, 기분 맞추기</div>
+      <div class="satir-cell">나는 가치 없어, 상대가 화내면 안 돼</div>
+      <div class="satir-cell">자신</div>
+      <div class="satir-cell"><strong class="tag-green">초이성형</strong></div>
+      <div class="satir-cell">논리·규칙 중시, 냉담함</div>
+      <div class="satir-cell">감정은 위험해, 빈틈 없어야 해</div>
+      <div class="satir-cell">자신, 타인</div>
+      <div class="satir-cell"><strong class="tag-yellow">산만형</strong></div>
+      <div class="satir-cell">화제 전환, 농담, 상황에 맞지 않는 행동</div>
+      <div class="satir-cell">어디에도 속하지 못한 것 같아</div>
+      <div class="satir-cell">자신, 타인, 상황</div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);">→ 모두 낮은 자존감을 보호하기 위해 진짜 감정을 억누르는 방식. 일치형 의사소통이 건강한 형태!</p>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin-top:8px;"><span class="dot" style="background:var(--accent5)"></span><span class="tag-purple">경험적 치료 기법 ★★★</span></div>
+
+  <div class="card card-purple mb16">
+    <div class="card-title"><span class="icon">🗿</span><span class="tag-purple">1. 가족 조각 (Family Sculpting)</span></div>
+    <ul class="clean">
+      <li>가족 중 한 명이 조각가 되어 다른 구성원 위치·자세·표정을 배치</li>
+      <li>관계 역동을 <strong>비언어적으로</strong> 입체 표현</li>
+      <li>보이지 않는 심리적 거리감과 권력 구조를 눈으로 보게 함</li>
+      <li>머리 + 마음 + 몸이 따로 노는 것을 보여줌으로써 인지</li>
+      <li>"앞으로 우리 가족이 어떤 모습이면 좋겠는지" 조각하기도 함</li>
+    </ul>
+  </div>
+
+  <div class="card card-blue mb16">
+    <div class="card-title"><span class="icon">📅</span><span class="tag-blue">2. 일상적인 날 인터뷰 (Typical Day Interview)</span></div>
+    <ul class="clean">
+      <li>평범한 하루 일과를 순서대로 상세하게 묘사하도록 질문</li>
+      <li>가족의 <strong>반복되는 관계 패턴</strong>을 있는 그대로 드러냄</li>
+      <li>'팩트'의 이면에 숨겨진 <strong>정서</strong> ★를 끄집어냄</li>
+      <li>행동 너머의 감정 포착, 신체 반응 주목</li>
+    </ul>
+  </div>
+
+  <div class="card card-green mb16">
+    <div class="card-title"><span class="icon">🎭</span><span class="tag-green">3. 역할 놀이</span></div>
+    <ul class="clean">
+      <li>갈등 상황이나 과거 특정 장면을 상담실에서 재연</li>
+      <li>서로 역할을 바꿔서 연기하기도 함</li>
+      <li><strong>감정의 환기(catharsis)</strong>: 억눌렸던 감정을 안전 환경에서 표출</li>
+      <li>"그때로 돌아간다면 어떻게 하고 싶냐?" → 새로운 정서적 경험</li>
+    </ul>
+  </div>
+
+  <div class="card card-yellow mb16">
+    <div class="card-title"><span class="icon">🪑</span><span class="tag-yellow">4. 빈의자 기법</span></div>
+    <ul class="clean">
+      <li>맞은편 빈 의자에 갈등 대상이 앉아 있다고 상상하며 대화</li>
+      <li><strong>미해결 과제 해소</strong>: 과거에 못 했던 감정 표출</li>
+      <li>의자를 바꿔 앉으며 상대방 입장에서 말해보기 → <strong>자아 통합</strong></li>
+      <li>⚠️ 감정이 고조되었을 때 해야 함. 라포가 기본!</li>
+    </ul>
+  </div>
+
+  <div class="highlight green">
+    <div class="highlight-label tag-green">정서중심부부치료 (EFT) 3단계</div>
+    <strong>1단계 탈성층화</strong>: 부정적 상호작용 고리 확인·객관화, 일차 정서 탐색 (외로움·두려움), 문제를 '부정적 고리' 탓으로 재구성<br><br>
+    <strong>2단계 재구조화</strong>: 애착 욕구·취약성 인식, 배우자가 수용·공감하도록 촉진, <strong>softening(부드러워짐)</strong>이 일어날 때 핵심 변화<br><br>
+    <strong>3단계 통합·유지</strong>: 새로운 소통 방식을 일상 문제에 적용, 상담실 경험을 일상 습관으로
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title"><span class="tag-red">내면 가족체계 이론 (IFS) - Richard Schwartz</span></div>
+    <p style="font-size:12px;color:var(--muted);">인사이드 아웃과 비슷 → 내면에도 가족 체계가 존재</p>
+    <div class="grid-3">
+      <ul class="clean">
+        <li><strong class="tag-red">추방자</strong>: 과거 상처·수치심을 의식 심층에 가둠</li>
+      </ul>
+      <ul class="clean">
+        <li><strong class="tag-blue">관리자</strong>: 추방자 고통이 나오지 않도록 통제 (완벽주의·비판)</li>
+      </ul>
+      <ul class="clean">
+        <li><strong class="tag-yellow">소방관</strong>: 압도될 때 즉시 차단 (폭식·알코올·충동)</li>
+      </ul>
+    </div>
+    <div class="highlight green" style="margin-top:8px;">
+      <strong>참자아(Self)</strong>: 8C 특성 - 호기심·침착함·자신감·연민·용기·창의성 등<br>
+      치료 목표: 참자아가 주도권을 잡아 각 부분을 이해하고 화해시킴
+    </div>
+  </div>
+</div>
+
+<!-- ===== 7. 예상문제 ===== -->
+<div class="section" id="s7">
+  <div class="section-title"><span class="dot" style="background:var(--accent3)"></span>예상 문제 & 답안 정리</div>
+
+  <div class="highlight yellow">
+    <div class="highlight-label tag-yellow">답 보기 → 버튼 클릭!</div>
+    답을 먼저 생각해보고 확인해. 시험장에서 당황하지 않으려면 직접 써보는 게 최고야!
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">가족치료와 개인치료의 핵심적 차이점을 인과론의 관점에서 설명하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">개인치료는 <strong>단선적 인과론</strong>으로 A가 B의 원인이라는 선형적 관점을 취한다. 반면 가족치료는 <strong>순환적 인과론</strong>을 적용하여 가족 구성원들이 서로 영향을 주고받는 상호작용의 순환에 초점을 맞춘다. 개인치료사는 개인 내면의 역기능에서 문제 원인을 찾지만, 가족치료사는 관계 내 상호작용 패턴에서 원인을 찾는다.</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">가족 항상성(Homeostasis)이란 무엇이며, 가족치료에서 이것이 왜 중요한가?</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">가족 항상성이란 가족이 좋은 상태가 아니라 <strong>익숙하고 예측 가능한 기존 패턴(equilibrium)을 유지하려는 경향</strong>이다. 좋고 나쁨과 무관하게 변화에 저항한다. 가족치료에서 중요한 이유는, 문제적 패턴이 가족 항상성 내부에 있기 때문에 이것을 <strong>깨뜨려야</strong> 치료가 가능하기 때문이다. 문제가 기존 상호작용 속에서 계속 이어지고 있으므로, 항상성을 변화시키는 것이 치료의 목표가 된다.</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">보웬의 자아분화(Differentiation of Self) 개념을 설명하고, 분화가 잘 된 사람과 그렇지 않은 사람의 특징을 비교하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">자아분화란 <strong>관계 속에서 정서적 연결(연합성)과 자율성(개별성)을 동시에 유지하는 능력</strong>으로, 사고와 감정을 분리시킬 수 있는 정도를 의미한다. <br><br>분화가 잘 된 사람: 충동 자제력·객관적 판단·흔들리지 않는 신념·자율성·이성적 의사결정·스트레스 상황에서도 관계 단절하지 않음. <br><br>분화가 잘 안 된 사람: 타인과 융합하려는 경향 또는 극단적 회피, 감정적·충동적, 비일관된 자기 모습, 자율성 유지 어려움. 특히 스스로 독립적이라 생각하며 가족과 마음으로 단절하는 사람도 미분화의 증상에 해당한다.</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">전략적 가족치료의 역설 기법을 설명하고, 사용 시 윤리적 주의사항을 서술하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">역설 기법이란 문제행동을 의도적으로 <strong>지지하거나 권장하는 방식</strong>으로 개입하여 내담자가 그 부조리함을 인식하고 스스로 변화를 결심하게 만드는 기법이다. 예를 들어 자주 싸우는 부부에게 "매일 저녁 7시~8시까지 반드시 싸우세요"라고 지시한다. <br><br>윤리적 주의사항: ① 내담자의 <strong>선택권이 명확히 보장</strong>되어야 한다. ② 내담자의 자율성과 책임성을 회복시키는 방식으로만 사용해야 한다. ③ 부부관계 패턴·상호작용·관계규칙을 충분히 파악한 후 근거를 수립하여 사용해야 한다. 모든 부부에게 적용되는 것이 아님을 인식해야 한다.</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">미누친(Minuchin)의 구조적 가족치료에서 경계선의 세 가지 유형을 설명하고, 각각의 문제점을 서술하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">①<strong>경직된 경계선(Rigid Boundary)</strong>: 지나치게 거리감이 있어 각자 자율적이지만 친밀감과 소속감이 결여된 상태(유리/Disengaged). ②<strong>산만한 경계선(Diffuse Boundary)</strong>: 소속감과 충성심은 높으나 거리감이 부족하고 다른 하위체계의 간섭을 받는 상태(밀착/Enmeshed). 개인의 자율성이 방해받고 의존을 만들며, 내 감정인지 가족의 감정인지 구분이 어렵다. ③<strong>명확한 경계선(Clear Boundary)</strong>: 친밀감과 독립성, 자율성이 동시에 존재하는 건강한 상태(따로 또 같이).</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">사티어(Satir)의 4가지 비진실된 의사소통 유형을 각각 설명하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">모두 낮은 자존감을 보호하기 위해 진짜 감정을 억누르는 방식이다.<br><br>①<strong>비난형</strong>: 타인의 잘못을 지적하고 독재적·공격적으로 행동. 내면적으로는 외로움과 실패감을 느낌.<br>②<strong>회유형</strong>: 무조건 동의하고 사과하며 상대방 기분을 맞추려 함. 내면적으로는 자신이 가치 없다는 불안.<br>③<strong>초이성형</strong>: 객관적 자료와 논리·규칙을 중시하며 냉담함. 내면적으로는 감정이 위험하다고 느낌.<br>④<strong>산만형</strong>: 화제 전환, 농담, 상황에 맞지 않는 행동. 내면적으로는 어디에도 속하지 못한 것 같은 느낌.</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">구조적 가족치료의 '합류(Joining)' 기법의 의미와 중요성을 설명하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">합류란 가족으로 하여금 상담사가 그들을 이해했으며, 그들과 함께·그들을 위해 작업하고 있음을 알게 하는 초반 작업이다. 각 가족 구성원과 라포(신뢰 관계)를 형성하고, 저항적이거나 권력 있는 구성원(예: 할머니, 아빠)과 먼저 연합하여 방어기제를 줄인다. <strong>기법이나 기술이 아닌 태도</strong>로 접근해야 하며, 구조적 개입을 하기 전에 반드시 공감과 개인의 관점 인정이 선행되어야 한다. 합류가 충분히 이루어지지 않으면 균형 깨기·강화 기법 등 본격적인 개입이 불가능하다.</div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q">경험적 가족치료에서 '가족 조각(Family Sculpting)' 기법의 목적과 효과를 서술하시오.</div>
+    <button class="toggle-btn" onclick="toggleA(this)">정답 보기</button>
+    <div class="quiz-a">가족 조각은 가족 중 한 명이 조각가가 되어 다른 구성원들의 위치·자세·표정을 배치함으로써 가족 관계의 역동을 입체적으로 표현하는 비언어적 기법이다. 목적은 보이지 않는 심리적 거리감과 권력 구조를 눈으로 보게 하여 통찰을 얻게 하는 것이다. 이야기로만 하는 것이 아니라 직접 행동함으로써 몸으로 느끼고 경험할 수 있게 해주며, 마음과 몸을 연결시켜 준다. 또한 "앞으로 어떤 가족이 되고 싶은지" 조각하게 함으로써 치료적 목표를 공유하는 효과도 있다.</div>
+  </div>
+
+  <hr>
+
+  <div class="highlight red">
+    <div class="highlight-label tag-red">단답형 빈출 키워드</div>
+    <div class="grid-2">
+      <ul class="clean">
+        <li>가족치료 최초 집단치료 시작 → <strong>John Bell</strong></li>
+        <li>의사소통이론, metamessage → <strong>Gregory Bateson</strong></li>
+        <li>가족 항상성 → <strong>Don Jackson</strong></li>
+        <li>자아분화, 삼각관계 → <strong>Murray Bowen</strong></li>
+        <li>구조적 가족치료 창시 → <strong>Salvador Minuchin</strong></li>
+        <li>경험적 가족치료 창시 → <strong>Whitaker + Satir</strong></li>
+        <li>내러티브 치료, 외재화 → <strong>Michael White</strong></li>
+        <li>해결중심치료 → <strong>De Shazer + Insoo Kim-Berg</strong></li>
+      </ul>
+      <ul class="clean">
+        <li>집단은 개인의 합 이상 → <strong>Kurt Lewin / 장이론</strong></li>
+        <li>순환질문 → <strong>Milan Group (전략적)</strong></li>
+        <li>과정질문 → <strong>Bowen (다세대)</strong></li>
+        <li>부적 피드백 → <strong>기존 패턴 유지</strong></li>
+        <li>정적 피드백 → <strong>문제 증폭, 악순환</strong></li>
+        <li>Morphogenesis → <strong>형태발생, 변화</strong></li>
+        <li>탈성층화(De-escalation) → <strong>EFT 1단계</strong></li>
+        <li>softening → <strong>EFT 핵심 변화 사건</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navBtns = document.querySelectorAll('.nav-btn');
+
+  function show(idx) {
+    sections.forEach((s,i) => {
+      s.classList.toggle('active', i === idx);
+    });
+    navBtns.forEach((b,i) => {
+      b.classList.toggle('active', i === idx);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleA(btn) {
+    const a = btn.nextElementSibling;
+    const showing = a.classList.toggle('show');
+    btn.textContent = showing ? '정답 숨기기' : '정답 보기';
+  }
+</script>
+</body>
+</html>
